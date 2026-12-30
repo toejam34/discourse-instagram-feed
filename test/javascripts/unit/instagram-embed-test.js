@@ -40,6 +40,7 @@ module("Unit | Instagram feed | embed", function () {
     const cleanup = embedInstagramPosts(element, "Instagram post");
 
     assert.dom("iframe", element).exists({ count: 1 });
+    assert.dom("iframe", element).hasAttribute("scrolling", "no");
     assert.dom("[data-wrap] a", element).exists();
     cleanup();
   });

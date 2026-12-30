@@ -40,6 +40,8 @@ export function embedInstagramPosts(element, title) {
     const frame = document.createElement("iframe");
     frame.className = "instagram-post-embed";
     frame.loading = "lazy";
+    // The frame gets the height Instagram reports, so its scroll bar is only in the way.
+    frame.scrolling = "no";
     frame.allowFullscreen = true;
     frame.title = title;
     frame.src = src;

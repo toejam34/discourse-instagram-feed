@@ -2,7 +2,7 @@
 
 # name: discourse-instagram-feed
 # about: Shows new posts from the forum's own Instagram account in a topic, embedded from Instagram
-# version: 0.1.0
+# version: 0.1.1
 # authors: TurboRenault
 # url: https://github.com/toejam34/discourse-instagram-feed
 # required_version: 2027.1.0-latest
