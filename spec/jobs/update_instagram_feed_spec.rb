@@ -1,10 +1,9 @@
 # frozen_string_literal: true
 
 describe Jobs::UpdateInstagramFeed do
-  fab!(:category)
+  fab!(:topic)
 
   let(:state) { DiscourseInstagramFeed::State }
-  let(:topic) { Topic.find(state.topic_id) }
   let(:media_url) { %r{\Ahttps://graph\.facebook\.com/v[\d.]+/123/media\?} }
   let(:accounts_url) { %r{\Ahttps://graph\.facebook\.com/v[\d.]+/me/assigned_instagram_accounts\?} }
 
@@ -19,7 +18,6 @@ describe Jobs::UpdateInstagramFeed do
       caption: caption,
       permalink: "https://www.instagram.com/reel/#{code}/",
       timestamp: hours_ago.hours.ago.strftime("%Y-%m-%dT%H:%M:%S+0000"),
-      username: "our_account",
     }
   end
 
@@ -36,18 +34,17 @@ describe Jobs::UpdateInstagramFeed do
     freeze_time
     stub_accounts({ id: "123" })
     SiteSetting.instagram_feed_enabled = true
-    SiteSetting.instagram_feed_category = category.id.to_s
+    SiteSetting.instagram_feed_topic_id = topic.id
     SiteSetting.instagram_feed_token = "first-token"
     SiteSetting.instagram_feed_first_posts = 2
   end
 
-  it "makes the topic with the most recent posts, oldest first" do
+  it "starts with the most recent posts, oldest first" do
     stub_media(item("Third", 1), item("Second", 2), item("First", 3))
 
     run
 
-    expect(topic.category).to eq(category)
-    replies = topic.posts.where("post_number > 1").order(:post_number).pluck(:raw)
+    replies = topic.posts.order(:post_number).pluck(:raw)
     expect(replies.size).to eq(2)
     expect(replies[0]).to include("/reel/Second/")
     expect(replies[1]).to include("/reel/Third/")
@@ -82,8 +79,8 @@ describe Jobs::UpdateInstagramFeed do
     expect { run }.not_to change { Post.count }
   end
 
-  it "does nothing until a category is chosen" do
-    SiteSetting.instagram_feed_category = ""
+  it "does nothing until a topic is chosen" do
+    SiteSetting.instagram_feed_topic_id = 0
 
     run
 

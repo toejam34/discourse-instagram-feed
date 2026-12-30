@@ -4,7 +4,7 @@ module DiscourseInstagramFeed
   class Client
     HOST = "graph.facebook.com"
     VERSION = "v26.0"
-    FIELDS = "id,caption,permalink,timestamp,username"
+    FIELDS = "id,caption,permalink,timestamp"
 
     # Meta's codes for a token that is invalid (190) or lacks a permission (10, 200).
     TOKEN_CODES = [10, 190, 200].freeze

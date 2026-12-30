@@ -8,11 +8,13 @@ module Jobs
     def execute(_args)
       return if !SiteSetting.instagram_feed_enabled
       return if SiteSetting.instagram_feed_token.blank?
-      return if SiteSetting.instagram_feed_category.blank?
       return if DiscourseInstagramFeed::State.warned?
 
+      topic = Topic.find_by(id: SiteSetting.instagram_feed_topic_id)
+      return if topic.nil?
+
       client = DiscourseInstagramFeed::Client.new(SiteSetting.instagram_feed_token)
-      DiscourseInstagramFeed::Publisher.publish(client.media)
+      DiscourseInstagramFeed::Publisher.publish(client.media, topic)
     rescue DiscourseInstagramFeed::Client::TokenError
       warn_admins
     rescue DiscourseInstagramFeed::Client::Error => e

@@ -7,15 +7,19 @@ module DiscourseInstagramFeed
     # The app that reshares a post starts the caption with "Get @reshare_app • @owner".
     RESHARED = /\AGet @?reshare_app\s*•\s*@?([\w.]*\w)/
 
-    def self.publish(media)
-      new.publish(media)
+    def self.publish(media, topic)
+      new(topic).publish(media)
+    end
+
+    def initialize(topic)
+      @topic = topic
     end
 
     def publish(media)
       new_items(media).each do |item|
         PostCreator.create!(
           Discourse.system_user,
-          topic_id: topic(item["username"]).id,
+          topic_id: @topic.id,
           raw: raw_for(item),
           skip_validations: true,
         )
@@ -49,22 +53,6 @@ module DiscourseInstagramFeed
       credit =
         I18n.t("instagram_feed.credit", owner: "[#{name}](https://www.instagram.com/#{owner}/)")
       "#{raw}\n\n#{credit}"
-    end
-
-    def topic(username)
-      existing = Topic.find_by(id: State.topic_id)
-      return existing if existing
-
-      post =
-        PostCreator.create!(
-          Discourse.system_user,
-          title: I18n.t("instagram_feed.topic_title", site: SiteSetting.title),
-          raw: I18n.t("instagram_feed.topic_intro", url: "https://www.instagram.com/#{username}/"),
-          category: SiteSetting.instagram_feed_category.to_i,
-          skip_validations: true,
-        )
-      State.topic_id = post.topic_id
-      post.topic
     end
   end
 end

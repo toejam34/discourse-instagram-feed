@@ -1,7 +1,7 @@
 # Discourse Instagram Feed
 
-Shows new posts from the forum's own Instagram account in one topic. Each post
-is Instagram's own embed, so nothing is copied to the forum and the credit stays
+Adds new posts from the forum's own Instagram account to a topic you choose. Each
+post is Instagram's own embed, so nothing is copied to the forum and the credit stays
 with it. If a post is deleted on Instagram, its embed stops working too.
 
 - The forum looks for new posts every 30 minutes.
@@ -32,8 +32,8 @@ An app that reads only your own account needs no review by Meta.
    Assign it the app and the Instagram account. The account needs only view access.
 3. Generate a token for that system user and app, with only the `instagram_basic`
    permission. Meta shows it once, so keep it private.
-4. On the forum, search the admin settings for `instagram_feed`. Enter the token,
-   choose a category and turn on `instagram_feed_enabled`.
+4. On the forum, search the admin settings for `instagram_feed`. Enter the token
+   and the number of the topic, which is the last part of its address. Then turn
+   on `instagram_feed_enabled`.
 
-The topic is made when the first posts are added. You can move or rename it. If
-you delete it, a new one is made when the next post arrives.
+Nothing is added if the topic is deleted. Choose another one to carry on.

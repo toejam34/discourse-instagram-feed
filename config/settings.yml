@@ -4,9 +4,10 @@ plugins:
   instagram_feed_token:
     default: ""
     secret: true
-  instagram_feed_category:
-    type: category
-    default: ""
+  instagram_feed_topic_id:
+    default: 0
+    min: 0
+    max: 2147483647
   instagram_feed_first_posts:
     default: 5
     min: 1

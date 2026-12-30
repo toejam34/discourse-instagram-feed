@@ -4,14 +4,6 @@ module DiscourseInstagramFeed
   # What the plugin has to remember between runs.
   class State
     class << self
-      def topic_id
-        get("topic_id")
-      end
-
-      def topic_id=(id)
-        set("topic_id", id)
-      end
-
       # When the newest Instagram post already in the topic was published.
       def last_posted_at
         get("last_posted_at")&.then { |time| Time.zone.parse(time) }
