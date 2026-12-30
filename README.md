@@ -29,11 +29,16 @@ An app that reads only your own account needs no review by Meta.
    an app with the use case "Manage messaging & content on Instagram" and connect
    it to the portfolio.
 2. In the portfolio's settings, open Users > System users and add a system user.
-   Assign it the app and the Instagram account. The account needs only view access.
-3. Generate a token for that system user and app, with only the `instagram_basic`
-   permission. Meta shows it once, so keep it private.
-4. On the forum, search the admin settings for `instagram_feed`. Enter the token
-   and the number of the topic, which is the last part of its address. Then turn
-   on `instagram_feed_enabled`.
+   Assign it the app (Test app) and the Instagram account or its Facebook Page
+   (Insights). It doesn't need to manage anything.
+3. Generate a token for that system user and app, with the permissions
+   `instagram_basic`, `pages_show_list` and `pages_read_engagement`. Meta shows
+   it once, so keep it private.
+4. On the forum, search the admin settings for `instagram_feed`. Enter:
+   - the account's ID, shown under Accounts > Instagram accounts in the
+     portfolio's settings
+   - the token
+   - the number of the topic, which is the last part of its address
+5. Turn on `instagram_feed_enabled`.
 
 Nothing is added if the topic is deleted. Choose another one to carry on.

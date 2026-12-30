@@ -17,20 +17,16 @@ module DiscourseInstagramFeed
     class Error < StandardError
     end
 
-    def initialize(token)
+    def initialize(account_id, token)
+      @account_id = account_id
       @token = token
     end
 
     def media
-      get("#{account_id}/media", fields: FIELDS, limit: 25)["data"] || []
+      get("#{@account_id}/media", fields: FIELDS, limit: 25)["data"] || []
     end
 
     private
-
-    # The token belongs to a system user, who can see only the accounts assigned to it.
-    def account_id
-      get("me/assigned_instagram_accounts", fields: "id").dig("data", 0, "id") || raise(TokenError)
-    end
 
     # The token is part of the address, so messages here never include the address.
     def get(path, params)
