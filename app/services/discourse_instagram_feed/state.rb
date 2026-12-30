@@ -21,15 +21,6 @@ module DiscourseInstagramFeed
         set("last_posted_at", time.iso8601)
       end
 
-      def token_changed_at
-        get("token_changed_at")&.then { |time| Time.zone.parse(time) }
-      end
-
-      def token_changed
-        set("token_changed_at", Time.zone.now.iso8601)
-        self.warned = false
-      end
-
       def warned?
         get("warned") == true
       end

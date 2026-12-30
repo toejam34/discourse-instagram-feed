@@ -5,8 +5,8 @@ describe Jobs::UpdateInstagramFeed do
 
   let(:state) { DiscourseInstagramFeed::State }
   let(:topic) { Topic.find(state.topic_id) }
-  let(:media_url) { %r{\Ahttps://graph\.instagram\.com/me/media\?} }
-  let(:renew_url) { %r{\Ahttps://graph\.instagram\.com/refresh_access_token\?} }
+  let(:media_url) { %r{\Ahttps://graph\.facebook\.com/v[\d.]+/123/media\?} }
+  let(:accounts_url) { %r{\Ahttps://graph\.facebook\.com/v[\d.]+/me/assigned_instagram_accounts\?} }
 
   # A method, because a subject would run the job only once per example.
   def run
@@ -27,7 +27,14 @@ describe Jobs::UpdateInstagramFeed do
     stub_request(:get, media_url).to_return(status: 200, body: { data: items }.to_json)
   end
 
+  def stub_accounts(*accounts)
+    stub_request(:get, accounts_url).to_return(status: 200, body: { data: accounts }.to_json)
+  end
+
   before do
+    # So that an Instagram post has the same time whenever it is listed.
+    freeze_time
+    stub_accounts({ id: "123" })
     SiteSetting.instagram_feed_enabled = true
     SiteSetting.instagram_feed_category = category.id.to_s
     SiteSetting.instagram_feed_token = "first-token"
@@ -83,21 +90,10 @@ describe Jobs::UpdateInstagramFeed do
     expect(a_request(:get, media_url)).not_to have_been_made
   end
 
-  it "renews a token that is a week old" do
-    stub_media
-    renew =
-      stub_request(:get, renew_url).to_return(
-        status: 200,
-        body: { access_token: "second-token" }.to_json,
-      )
+  it "tells the admins when the token can't see any Instagram account" do
+    stub_accounts
 
-    run
-    expect(renew).not_to have_been_requested
-
-    freeze_time 8.days.from_now
-    2.times { run }
-    expect(renew).to have_been_requested.once
-    expect(SiteSetting.instagram_feed_token).to eq("second-token")
+    expect { run }.to change { Topic.private_messages.count }.by(1)
   end
 
   it "tells the admins once when Instagram refuses the token, and restarts with a new one" do

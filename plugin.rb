@@ -18,8 +18,8 @@ end
 require_relative "lib/discourse_instagram_feed/engine"
 
 after_initialize do
-  # Runs for a token the admin enters and for one the plugin renews.
+  # A new token gets a fresh chance after a warning.
   on(:site_setting_changed) do |name, _old_value, _new_value|
-    DiscourseInstagramFeed::State.token_changed if name == :instagram_feed_token
+    DiscourseInstagramFeed::State.warned = false if name == :instagram_feed_token
   end
 end

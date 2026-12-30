@@ -5,9 +5,6 @@ module Jobs
     every 30.minutes
     cluster_concurrency 1
 
-    # Tokens last 60 days. Renewing weekly leaves plenty of time if Instagram is down.
-    RENEW_AFTER = 7.days
-
     def execute(_args)
       return if !SiteSetting.instagram_feed_enabled
       return if SiteSetting.instagram_feed_token.blank?
@@ -16,7 +13,6 @@ module Jobs
 
       client = DiscourseInstagramFeed::Client.new(SiteSetting.instagram_feed_token)
       DiscourseInstagramFeed::Publisher.publish(client.media)
-      renew_token(client)
     rescue DiscourseInstagramFeed::Client::TokenError
       warn_admins
     rescue DiscourseInstagramFeed::Client::Error => e
@@ -24,18 +20,6 @@ module Jobs
     end
 
     private
-
-    def renew_token(client)
-      changed_at = DiscourseInstagramFeed::State.token_changed_at
-      return if changed_at && changed_at > RENEW_AFTER.ago
-
-      token = client.renewed_token
-      return if token.blank?
-
-      SiteSetting.instagram_feed_token = token
-      # Instagram can return the same token, and then the setting doesn't change.
-      DiscourseInstagramFeed::State.token_changed
-    end
 
     # Asks once. Entering a new token starts the feed again.
     def warn_admins
