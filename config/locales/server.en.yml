@@ -1,0 +1,12 @@
+en:
+  site_settings:
+    instagram_feed_enabled: "Add new posts from the forum's Instagram account to a topic. They are embedded from Instagram, not copied."
+    instagram_feed_account_id: "ID of the Instagram account, a long number shown under Instagram accounts in Meta's business settings"
+    instagram_feed_token: "Token of a Meta system user that can view the Instagram account or its Facebook Page. It needs only permissions to read."
+    instagram_feed_topic_id: "Number of the topic that new Instagram posts are added to. It is the last part of the topic's address. Nothing is added while this is 0."
+    instagram_feed_first_posts: "How many recent Instagram posts to add the first time"
+  instagram_feed:
+    link: "See this post on Instagram"
+    credit: "Originally posted by %{owner}"
+    warning_title: "The Instagram feed needs a new token"
+    warning_body: "The forum can't read the Instagram account with its current token, so new Instagram posts aren't being added. In Meta's business settings, check that the system user can view the account, generate a new token and enter it in the [Instagram feed settings](%{base_url}/admin/site_settings/category/all_results?filter=instagram_feed)."

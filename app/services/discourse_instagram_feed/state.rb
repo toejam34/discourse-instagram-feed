@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+module DiscourseInstagramFeed
+  # What the plugin has to remember between runs.
+  class State
+    class << self
+      # When the newest Instagram post already in the topic was published.
+      def last_posted_at
+        get("last_posted_at")&.then { |time| Time.zone.parse(time) }
+      end
+
+      def last_posted_at=(time)
+        set("last_posted_at", time.iso8601)
+      end
+
+      def warned?
+        get("warned") == true
+      end
+
+      def warned=(value)
+        set("warned", value)
+      end
+
+      private
+
+      def get(key)
+        PluginStore.get(PLUGIN_NAME, key)
+      end
+
+      def set(key, value)
+        PluginStore.set(PLUGIN_NAME, key, value)
+      end
+    end
+  end
+end

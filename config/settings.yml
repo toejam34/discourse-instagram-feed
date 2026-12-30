@@ -1,0 +1,17 @@
+plugins:
+  instagram_feed_enabled:
+    default: false
+  instagram_feed_account_id:
+    default: ""
+    regex: "^\\d*$"
+  instagram_feed_token:
+    default: ""
+    secret: true
+  instagram_feed_topic_id:
+    default: 0
+    min: 0
+    max: 2147483647
+  instagram_feed_first_posts:
+    default: 5
+    min: 1
+    max: 25
