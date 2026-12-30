@@ -1,14 +1,17 @@
 # frozen_string_literal: true
 
 describe Jobs::UpdateInstagramFeed do
-  subject(:run) { described_class.new.execute({}) }
-
   fab!(:category)
 
   let(:state) { DiscourseInstagramFeed::State }
   let(:topic) { Topic.find(state.topic_id) }
   let(:media_url) { %r{\Ahttps://graph\.instagram\.com/me/media\?} }
   let(:renew_url) { %r{\Ahttps://graph\.instagram\.com/refresh_access_token\?} }
+
+  # A method, because a subject would run the job only once per example.
+  def run
+    described_class.new.execute({})
+  end
 
   def item(code, hours_ago, caption: nil)
     {
@@ -92,7 +95,7 @@ describe Jobs::UpdateInstagramFeed do
     expect(renew).not_to have_been_requested
 
     freeze_time 8.days.from_now
-    2.times { described_class.new.execute({}) }
+    2.times { run }
     expect(renew).to have_been_requested.once
     expect(SiteSetting.instagram_feed_token).to eq("second-token")
   end
@@ -100,9 +103,7 @@ describe Jobs::UpdateInstagramFeed do
   it "tells the admins once when Instagram refuses the token, and restarts with a new one" do
     stub_request(:get, media_url).to_return(status: 400, body: { error: { code: 190 } }.to_json)
 
-    expect { 2.times { described_class.new.execute({}) } }.to change {
-      Topic.private_messages.count
-    }.by(1)
+    expect { 2.times { run } }.to change { Topic.private_messages.count }.by(1)
 
     SiteSetting.instagram_feed_token = "new-token"
     expect(state).not_to be_warned
