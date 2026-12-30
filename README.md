@@ -31,7 +31,7 @@ An app that reads only your own account needs no review by Meta.
 2. In the portfolio's settings, open Users > System users and add a system user.
    Assign it the app (Test app) and the Instagram account or its Facebook Page
    (Insights). It doesn't need to manage anything.
-3. Generate a token for that system user and app, with the permissions
+3. Generate a token that never expires for that system user and app, with the permissions
    `instagram_basic`, `pages_show_list` and `pages_read_engagement`. Meta shows
    it once, so keep it private.
 4. On the forum, search the admin settings for `instagram_feed`. Enter:
